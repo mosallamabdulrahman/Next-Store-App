@@ -1,5 +1,5 @@
 import type { Product } from "@/app/types/product";
-import { ProductCard } from "@/app/components/shop/ProductCard";
+import { ProductCard } from "@/app/components/common/ProductCard";
 
 interface GridProductsProps {
   products: Product[];

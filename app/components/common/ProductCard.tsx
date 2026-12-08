@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Product } from "@app/types/product";
 import {
@@ -12,25 +12,43 @@ import {
   CheckIcon,
 } from "@app/components/common/Icons";
 import Image from "next/image";
+import useCartStore from "@/lib/stores/cart";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const [isWishlisted, setIsWishlisted] = useState(false);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
+  const hydrated = useHydrated();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const toggleFavorite = useCartStore((s) => s.toggleFavorite);
+  const addToCart = useCartStore((s) => s.addToCart);
+  const inFavorites = useCartStore((s) =>
+    s.favorites.some((p) => p.id === product.id),
+  );
+  const isWishlisted = hydrated && inFavorites;
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
+    addToCart(product);
     setIsAddedToCart(true);
-    setTimeout(() => setIsAddedToCart(false), 1500);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setIsAddedToCart(false), 1500);
   };
 
   const primarySrc =
     product?.images?.[0]?.src ||
     product?.primaryImage?.src ||
-    "/images/Greatwall_Luyuan_Logo_Full_Transparent_Native.webp";
+    "/images/logo.svg";
   const secondarySrc = product?.images?.[1]?.src;
   const discountPercent =
     product.regularPrice > product.price && product.regularPrice > 0
@@ -100,14 +118,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="absolute top-2.5 end-2.5 z-10 flex flex-col gap-1.5 sm:opacity-0 sm:translate-x-2 rtl:sm:-translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
           <button
             type="button"
-            onClick={() => setIsWishlisted(!isWishlisted)}
+            onClick={() => toggleFavorite(product)}
             className={`w-9 h-9 rounded-full bg-white/95 backdrop-blur-xs shadow-xs border border-[#E5E0D8] flex items-center justify-center transition-all active:scale-[0.95] cursor-pointer ${
               isWishlisted
                 ? "text-[#E85D3F] border-[#E85D3F]/40"
                 : "text-[#57534E] hover:text-[#E85D3F] hover:border-[#E85D3F]/30"
             }`}
-            title="Add to Wishlist"
-            aria-label="Wishlist"
+            title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+            aria-label={
+              isWishlisted ? "Remove from wishlist" : "Add to wishlist"
+            }
+            aria-pressed={isWishlisted}
           >
             <HeartIcon
               className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`}
@@ -169,7 +190,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <div className="flex items-center gap-1 font-semibold text-[#18181B] shrink-0 tabular-nums">
               <span className="text-[#F4A261]">★</span>
               <span>
-                {product.averageRating ? product.averageRating.toFixed(1) : "5.0"}
+                {product.averageRating
+                  ? product.averageRating.toFixed(1)
+                  : "5.0"}
               </span>
             </div>
           </div>

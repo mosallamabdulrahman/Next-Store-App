@@ -1,6 +1,6 @@
 import { SectionTitle } from "@app/components/common/SectionTitle";
-import { ProductCard } from "@app/components/common/ProductCard";
 import { ButtonTabs } from "@app/components/sections/best-sellers/ButtonTabs";
+import { ProductCard } from "@app/components/common/ProductCard";
 import { getCategoryBySlug } from "@/lib/woocommerce/categories";
 import { getProducts } from "@/lib/woocommerce/products";
 
