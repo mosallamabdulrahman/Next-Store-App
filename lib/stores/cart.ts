@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Product } from "@app/types/product";
 
-type CartItem = Product & { quantity: number };
+export type CartItem = Product & { quantity: number };
 
 type CartStore = {
   cart: CartItem[];
@@ -65,4 +65,10 @@ const useCartStore = create<CartStore>()(
     },
   ),
 );
+export const selectCartCount = (s: CartStore) =>
+  s.cart.reduce((n, i) => n + i.quantity, 0);
+
+export const selectCartSubtotal = (s: CartStore) =>
+  s.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
 export default useCartStore;

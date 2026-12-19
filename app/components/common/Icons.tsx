@@ -1,11 +1,14 @@
-import React from 'react';
+import React from "react";
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
   size?: number;
 }
 
-export const SearchIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props }) => (
+export const SearchIcon: React.FC<IconProps> = ({
+  className = "w-5 h-5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -21,7 +24,10 @@ export const SearchIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...prop
   </svg>
 );
 
-export const XIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const XIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -37,7 +43,10 @@ export const XIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) 
   </svg>
 );
 
-export const UserIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props }) => (
+export const UserIcon: React.FC<IconProps> = ({
+  className = "w-5 h-5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -53,7 +62,10 @@ export const UserIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props 
   </svg>
 );
 
-export const HeartIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props }) => (
+export const HeartIcon: React.FC<IconProps> = ({
+  className = "w-5 h-5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -68,7 +80,10 @@ export const HeartIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props
   </svg>
 );
 
-export const CompareIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props }) => (
+export const CompareIcon: React.FC<IconProps> = ({
+  className = "w-5 h-5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -87,7 +102,10 @@ export const CompareIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...pro
   </svg>
 );
 
-export const CartIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props }) => (
+export const CartIcon: React.FC<IconProps> = ({
+  className = "w-5 h-5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -104,7 +122,10 @@ export const CartIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props 
   </svg>
 );
 
-export const ChevronDownIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const ChevronDownIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -119,7 +140,10 @@ export const ChevronDownIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ..
   </svg>
 );
 
-export const ChevronRightIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const ChevronRightIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -134,7 +158,10 @@ export const ChevronRightIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', .
   </svg>
 );
 
-export const MenuIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props }) => (
+export const MenuIcon: React.FC<IconProps> = ({
+  className = "w-5 h-5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -151,7 +178,10 @@ export const MenuIcon: React.FC<IconProps> = ({ className = 'w-5 h-5', ...props 
   </svg>
 );
 
-export const EyeIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const EyeIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -169,12 +199,12 @@ export const EyeIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }
 
 export const StarIcon: React.FC<IconProps & { filled?: boolean }> = ({
   filled = true,
-  className = 'w-3.5 h-3.5',
+  className = "w-3.5 h-3.5",
   ...props
 }) => (
   <svg
     viewBox="0 0 24 24"
-    fill={filled ? 'currentColor' : 'none'}
+    fill={filled ? "currentColor" : "none"}
     stroke="currentColor"
     strokeWidth="1.5"
     strokeLinecap="round"
@@ -186,10 +216,15 @@ export const StarIcon: React.FC<IconProps & { filled?: boolean }> = ({
   </svg>
 );
 
-export const StarRating: React.FC<{ rating: number; max?: number; className?: string; showNumber?: boolean }> = ({
+export const StarRating: React.FC<{
+  rating: number;
+  max?: number;
+  className?: string;
+  showNumber?: boolean;
+}> = ({
   rating,
   max = 5,
-  className = 'flex items-center gap-0.5',
+  className = "flex items-center gap-0.5",
   showNumber = false,
 }) => {
   return (
@@ -201,8 +236,8 @@ export const StarRating: React.FC<{ rating: number; max?: number; className?: st
             filled={i < Math.floor(rating)}
             className={`w-3.5 h-3.5 ${
               i < Math.floor(rating)
-                ? 'fill-[#F4A261] text-[#F4A261]'
-                : 'fill-transparent text-[#E5E0D8]'
+                ? "fill-[#F4A261] text-[#F4A261]"
+                : "fill-transparent text-[#E5E0D8]"
             }`}
           />
         ))}
@@ -216,7 +251,10 @@ export const StarRating: React.FC<{ rating: number; max?: number; className?: st
   );
 };
 
-export const FlashIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const FlashIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="currentColor"
@@ -231,7 +269,10 @@ export const FlashIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props
   </svg>
 );
 
-export const PhoneIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const PhoneIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -246,7 +287,10 @@ export const PhoneIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props
   </svg>
 );
 
-export const MailIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const MailIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -262,7 +306,10 @@ export const MailIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props 
   </svg>
 );
 
-export const MapPinIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const MapPinIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -278,7 +325,10 @@ export const MapPinIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...prop
   </svg>
 );
 
-export const CommentsIcon: React.FC<IconProps> = ({ className = 'w-3.5 h-3.5', ...props }) => (
+export const CommentsIcon: React.FC<IconProps> = ({
+  className = "w-3.5 h-3.5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -293,7 +343,10 @@ export const CommentsIcon: React.FC<IconProps> = ({ className = 'w-3.5 h-3.5', .
   </svg>
 );
 
-export const UserCircleIcon: React.FC<IconProps> = ({ className = 'w-3.5 h-3.5', ...props }) => (
+export const UserCircleIcon: React.FC<IconProps> = ({
+  className = "w-3.5 h-3.5",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -310,7 +363,10 @@ export const UserCircleIcon: React.FC<IconProps> = ({ className = 'w-3.5 h-3.5',
   </svg>
 );
 
-export const CheckIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const CheckIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -326,7 +382,10 @@ export const CheckIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props
 );
 
 // Sidebar Category Specific Icons
-export const PhoneDeviceIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const PhoneDeviceIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -342,7 +401,10 @@ export const PhoneDeviceIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ..
   </svg>
 );
 
-export const LaptopIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const LaptopIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -357,7 +419,10 @@ export const LaptopIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...prop
   </svg>
 );
 
-export const CpuIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const CpuIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -381,7 +446,10 @@ export const CpuIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }
   </svg>
 );
 
-export const GamepadIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const GamepadIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -400,7 +468,10 @@ export const GamepadIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...pro
   </svg>
 );
 
-export const ApplianceIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const ApplianceIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -418,7 +489,10 @@ export const ApplianceIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...p
   </svg>
 );
 
-export const TvIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const TvIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -434,7 +508,10 @@ export const TvIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props })
   </svg>
 );
 
-export const CameraIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const CameraIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -450,7 +527,10 @@ export const CameraIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...prop
   </svg>
 );
 
-export const ContactIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const ContactIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -468,7 +548,10 @@ export const ContactIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...pro
   </svg>
 );
 
-export const HeadphonesIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...props }) => (
+export const HeadphonesIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -484,14 +567,23 @@ export const HeadphonesIcon: React.FC<IconProps> = ({ className = 'w-4 h-4', ...
 );
 
 // Payment Method Icons
-export const VisaIcon: React.FC<IconProps> = ({ className = 'h-5 w-auto', ...props }) => (
+export const VisaIcon: React.FC<IconProps> = ({
+  className = "h-5 w-auto",
+  ...props
+}) => (
   <svg viewBox="0 0 48 32" fill="none" className={className} {...props}>
     <rect width="48" height="32" rx="4" fill="#ffffff" stroke="#e5e7eb" />
-    <path d="M18.8 21.5h-2.9l1.8-11h2.9l-1.8 11zm11.7-10.7c-.6-.2-1.5-.5-2.6-.5-2.9 0-4.9 1.5-4.9 3.7 0 1.6 1.5 2.5 2.6 3 1.1.5 1.5.9 1.5 1.4 0 .7-.9 1.1-1.7 1.1-1.2 0-1.8-.2-2.8-.6l-.4-.2-.4 2.5c.7.3 2 .6 3.3.6 3.1 0 5.1-1.5 5.1-3.9 0-1.3-.8-2.3-2.5-3.1-.1-.5-1.7-.9-1.7-1.4 0-.5.5-.9 1.6-.9 1 0 1.7.2 2.2.4l.3.1.4-2.7zm7.8 0h-2.2c-.7 0-1.2.2-1.5.9l-4.3 10.1h3l.6-1.7h3.7l.3 1.7h2.7l-2.3-11zm-3.3 6.9l1.5-4.1.9 4.1h-2.4zm-14.8-6.9l-2.8 7.5-.3-1.5c-.5-1.7-2.1-3.6-3.9-4.5l2.5 9.5h3l4.5-11h-3z" fill="#1A1F71" />
+    <path
+      d="M18.8 21.5h-2.9l1.8-11h2.9l-1.8 11zm11.7-10.7c-.6-.2-1.5-.5-2.6-.5-2.9 0-4.9 1.5-4.9 3.7 0 1.6 1.5 2.5 2.6 3 1.1.5 1.5.9 1.5 1.4 0 .7-.9 1.1-1.7 1.1-1.2 0-1.8-.2-2.8-.6l-.4-.2-.4 2.5c.7.3 2 .6 3.3.6 3.1 0 5.1-1.5 5.1-3.9 0-1.3-.8-2.3-2.5-3.1-.1-.5-1.7-.9-1.7-1.4 0-.5.5-.9 1.6-.9 1 0 1.7.2 2.2.4l.3.1.4-2.7zm7.8 0h-2.2c-.7 0-1.2.2-1.5.9l-4.3 10.1h3l.6-1.7h3.7l.3 1.7h2.7l-2.3-11zm-3.3 6.9l1.5-4.1.9 4.1h-2.4zm-14.8-6.9l-2.8 7.5-.3-1.5c-.5-1.7-2.1-3.6-3.9-4.5l2.5 9.5h3l4.5-11h-3z"
+      fill="#1A1F71"
+    />
   </svg>
 );
 
-export const MastercardIcon: React.FC<IconProps> = ({ className = 'h-5 w-auto', ...props }) => (
+export const MastercardIcon: React.FC<IconProps> = ({
+  className = "h-5 w-auto",
+  ...props
+}) => (
   <svg viewBox="0 0 48 32" fill="none" className={className} {...props}>
     <rect width="48" height="32" rx="4" fill="#ffffff" stroke="#e5e7eb" />
     <circle cx="19" cy="16" r="8" fill="#EB001B" />
@@ -499,17 +591,92 @@ export const MastercardIcon: React.FC<IconProps> = ({ className = 'h-5 w-auto', 
   </svg>
 );
 
-export const PaypalIcon: React.FC<IconProps> = ({ className = 'h-5 w-auto', ...props }) => (
+export const PaypalIcon: React.FC<IconProps> = ({
+  className = "h-5 w-auto",
+  ...props
+}) => (
   <svg viewBox="0 0 48 32" fill="none" className={className} {...props}>
     <rect width="48" height="32" rx="4" fill="#ffffff" stroke="#e5e7eb" />
-    <path d="M16 8.5h6.5c3.2 0 5.5 1.8 5 5-.6 3.8-3.4 5.5-6.6 5.5h-2l-1.4 8h-4l2.5-18.5z" fill="#003087" />
-    <path d="M19 12.5h5.5c2.8 0 4.7 1.5 4.3 4.2-.5 3.3-2.9 4.8-5.6 4.8h-1.8l-1.2 7h-3.4l2.2-16z" fill="#0079C1" fillOpacity="0.8" />
+    <path
+      d="M16 8.5h6.5c3.2 0 5.5 1.8 5 5-.6 3.8-3.4 5.5-6.6 5.5h-2l-1.4 8h-4l2.5-18.5z"
+      fill="#003087"
+    />
+    <path
+      d="M19 12.5h5.5c2.8 0 4.7 1.5 4.3 4.2-.5 3.3-2.9 4.8-5.6 4.8h-1.8l-1.2 7h-3.4l2.2-16z"
+      fill="#0079C1"
+      fillOpacity="0.8"
+    />
   </svg>
 );
 
-export const ApplePayIcon: React.FC<IconProps> = ({ className = 'h-5 w-auto', ...props }) => (
+export const ApplePayIcon: React.FC<IconProps> = ({
+  className = "h-5 w-auto",
+  ...props
+}) => (
   <svg viewBox="0 0 48 32" fill="none" className={className} {...props}>
     <rect width="48" height="32" rx="4" fill="#111827" />
-    <path d="M18.8 13.9c-.3.4-.8.7-1.3.7-.1-.5.1-1.1.4-1.5.3-.4.8-.6 1.3-.7.1.5-.1 1.1-.4 1.5zm1.3 6.6c-.3.5-.6 1-1.1 1-.5 0-.7-.3-1.3-.3s-.8.3-1.3.3c-.5 0-.9-.5-1.2-1-1-1.5-1-3.6 0-5.1.5-.8 1.3-1.3 2.1-1.3.6 0 1 .3 1.4.3.4 0 .7-.3 1.4-.3.8 0 1.5.4 2 .1-1.4 1.1-1.6 3.1-.3 4.6l-.3.5zm4.8.9h-1.4v-8.2h2.5c1.8 0 2.8 1 2.8 2.5 0 1.6-1.1 2.6-2.8 2.6h-1.1v3.1zm0-4.3h1c1 0 1.5-.5 1.5-1.3 0-.8-.5-1.3-1.5-1.3h-1v2.6zm6.6 4.4c-1.3 0-2.3-1-2.3-2.4 0-1.4 1-2.4 2.3-2.4.7 0 1.3.3 1.7.8v-.7h1.3v4.6h-1.3v-.6c-.4.5-1 .7-1.7.7zm.2-1.1c.7 0 1.3-.6 1.3-1.3 0-.7-.6-1.3-1.3-1.3-.7 0-1.3.6-1.3 1.3 0 .7.6 1.3 1.3 1.3zm6.3 3.3l-1.3-3.7-1.3-4.2h1.4l.7 2.6.7 2.4.7-2.4.7-2.6h1.4l-2.8 7.9h-1.5z" fill="#ffffff" />
+    <path
+      d="M18.8 13.9c-.3.4-.8.7-1.3.7-.1-.5.1-1.1.4-1.5.3-.4.8-.6 1.3-.7.1.5-.1 1.1-.4 1.5zm1.3 6.6c-.3.5-.6 1-1.1 1-.5 0-.7-.3-1.3-.3s-.8.3-1.3.3c-.5 0-.9-.5-1.2-1-1-1.5-1-3.6 0-5.1.5-.8 1.3-1.3 2.1-1.3.6 0 1 .3 1.4.3.4 0 .7-.3 1.4-.3.8 0 1.5.4 2 .1-1.4 1.1-1.6 3.1-.3 4.6l-.3.5zm4.8.9h-1.4v-8.2h2.5c1.8 0 2.8 1 2.8 2.5 0 1.6-1.1 2.6-2.8 2.6h-1.1v3.1zm0-4.3h1c1 0 1.5-.5 1.5-1.3 0-.8-.5-1.3-1.5-1.3h-1v2.6zm6.6 4.4c-1.3 0-2.3-1-2.3-2.4 0-1.4 1-2.4 2.3-2.4.7 0 1.3.3 1.7.8v-.7h1.3v4.6h-1.3v-.6c-.4.5-1 .7-1.7.7zm.2-1.1c.7 0 1.3-.6 1.3-1.3 0-.7-.6-1.3-1.3-1.3-.7 0-1.3.6-1.3 1.3 0 .7.6 1.3 1.3 1.3zm6.3 3.3l-1.3-3.7-1.3-4.2h1.4l.7 2.6.7 2.4.7-2.4.7-2.6h1.4l-2.8 7.9h-1.5z"
+      fill="#ffffff"
+    />
+  </svg>
+);
+
+export const PlusIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    {...props}
+  >
+    <line x1="12" y1="5" x2="12" y2="19" />
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </svg>
+);
+
+export const MinusIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    {...props}
+  >
+    <line x1="5" y1="12" x2="19" y2="12" />
+  </svg>
+);
+
+export const TrashIcon: React.FC<IconProps> = ({
+  className = "w-4 h-4",
+  ...props
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    {...props}
+  >
+    <path d="M3 6h18" />
+    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+    <line x1="10" y1="11" x2="10" y2="17" />
+    <line x1="14" y1="11" x2="14" y2="17" />
   </svg>
 );

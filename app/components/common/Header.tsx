@@ -16,6 +16,15 @@ import {
 import { SearchResultsDropdown } from "@app/components/common/SearchResultsDropdown";
 import { Category } from "@app/types/category";
 import { usePathname, useRouter } from "next/navigation";
+import useCartStore, {
+  selectCartCount,
+  selectCartSubtotal,
+} from "@/lib/stores/cart";
+import { useHydrated } from "@/lib/hooks/useHydrated";
+import { formatBadge } from "@/lib/utils/formatBadge";
+import { formatPrice } from "@/lib/utils/formatPrice";
+import { CartDrawer } from "./CartDrawer";
+import { useUIStore } from "@/lib/stores/ui";
 
 interface headerProps {
   categories?: Category[];
@@ -27,8 +36,17 @@ export const Header: React.FC<headerProps> = ({ categories = [] }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const hydrated = useHydrated();
+  const rawFavoritesCount = useCartStore((s) => s.favorites.length);
+  const rawCartCount = useCartStore(selectCartCount);
+  const rawSubtotal = useCartStore(selectCartSubtotal);
+  const favoritesCount = hydrated ? rawFavoritesCount : 0;
+  const cartCount = hydrated ? rawCartCount : 0;
+  const subtotal = hydrated ? rawSubtotal : 0;
+  const openCart = useUIStore((s) => s.openCart);
+  const closeCart = useUIStore((s) => s.closeCart);
+
   const isShopPage = pathname === "/shop";
 
   useEffect(() => {
@@ -49,7 +67,7 @@ export const Header: React.FC<headerProps> = ({ categories = [] }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsCartOpen(false);
+        closeCart();
         setIsSearchOpen(false);
         setMobileMenuOpen(false);
       }
@@ -80,7 +98,7 @@ export const Header: React.FC<headerProps> = ({ categories = [] }) => {
               <span className="truncate font-medium tracking-wide">
                 Complimentary express shipping on curated orders over{" "}
                 <strong className="text-[#F4A261] font-semibold tabular-nums">
-                  $100
+                  EGP 2,000
                 </strong>
               </span>
             </div>
@@ -105,7 +123,7 @@ export const Header: React.FC<headerProps> = ({ categories = [] }) => {
                 Support
               </Link>
               <span className="h-3 w-px bg-[#FAF9F6]/20" aria-hidden="true" />
-              <span className="text-[#FAF9F6] font-medium">EN / USD</span>
+              <span className="text-[#FAF9F6] font-medium">EN / EGP</span>
             </div>
           </div>
         </div>
@@ -256,35 +274,37 @@ export const Header: React.FC<headerProps> = ({ categories = [] }) => {
               </Link>
 
               <Link
-                href="#"
+                href="/favorites"
                 className="relative inline-flex items-center justify-center min-w-11 min-h-11 rounded-xl text-[#57534E] hover:text-[#E85D3F] hover:bg-[#F2EFE9] transition-colors"
                 aria-label="Wishlist"
               >
                 <HeartIcon className="w-5 h-5" />
                 <span className="absolute top-1.5 end-1.5 w-4 h-4 bg-[#F4A261]/25 text-[10px] font-bold text-[#18181B] rounded-full flex items-center justify-center tabular-nums">
-                  0
+                  {favoritesCount}
                 </span>
               </Link>
 
               {/* Tactile Slide-Over Cart Drawer Trigger */}
               <button
                 type="button"
-                onClick={() => setIsCartOpen(true)}
+                onClick={openCart}
                 className="inline-flex items-center gap-2.5 min-h-11 bg-[#0F3D3E] hover:bg-[#09292A] active:scale-[0.98] text-[#FAF9F6] ps-3.5 pe-4 py-2 rounded-xl transition-all duration-200 shadow-xs cursor-pointer"
                 aria-label="Open shopping cart drawer"
               >
                 <div className="relative">
                   <CartIcon className="w-4 h-4" />
-                  <span className="absolute -top-2 -end-2 bg-[#E85D3F] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center tabular-nums">
-                    0
-                  </span>
+                  {cartCount > 0 && (
+                    <span className="absolute -top-2 -end-2 bg-[#E85D3F] text-white text-[10px] font-bold min-w-4 h-4 px-1 rounded-full flex items-center justify-center tabular-nums">
+                      {formatBadge(cartCount)}
+                    </span>
+                  )}
                 </div>
                 <div className="hidden sm:flex flex-col text-start">
                   <span className="text-[10px] text-[#FAF9F6]/70 leading-none">
                     Bag
                   </span>
                   <span className="text-xs font-bold leading-tight tabular-nums">
-                    $0.00
+                    {formatPrice(subtotal)}
                   </span>
                 </div>
               </button>
@@ -420,80 +440,7 @@ export const Header: React.FC<headerProps> = ({ categories = [] }) => {
         )}
       </header>
 
-      {/* Tactile Slide-Over Cart Drawer */}
-      <div
-        onClick={() => setIsCartOpen(false)}
-        className={`fixed inset-0 z-50 bg-[#18181B]/45 backdrop-blur-xs transition-opacity duration-300 ${
-          isCartOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-        aria-hidden="true"
-      />
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label="Shopping Bag"
-        className={`fixed inset-y-0 end-0 z-50 w-full max-w-md bg-[#FAF9F6] border-s border-[#E5E0D8] shadow-2xl transition-transform duration-300 ease-out flex flex-col justify-between ${
-          isCartOpen
-            ? "translate-x-0"
-            : "translate-x-full rtl:-translate-x-full"
-        }`}
-      >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#E5E0D8]">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#18181B]">
-              Your Shopping Bag
-            </h2>
-            <p className="text-xs text-[#57534E]">
-              Free express shipping over $100
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsCartOpen(false)}
-            className="min-w-11 min-h-11 inline-flex items-center justify-center rounded-xl border border-[#E5E0D8] bg-white text-[#18181B] hover:border-[#0F3D3E] transition-colors cursor-pointer"
-            aria-label="Close bag"
-          >
-            <XIcon className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-[#F2EFE9] border border-[#E5E0D8] flex items-center justify-center text-[#0F3D3E] mb-4">
-            <CartIcon className="w-7 h-7" />
-          </div>
-          <h3 className="font-display text-base font-bold text-[#18181B]">
-            Your bag is empty
-          </h3>
-          <p className="text-xs text-[#57534E] mt-1.5 max-w-xs leading-relaxed">
-            Explore our curated electronics, audio systems, and modern home
-            essentials.
-          </p>
-          <Link
-            href="/shop"
-            onClick={() => setIsCartOpen(false)}
-            className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E85D3F] hover:bg-[#D1492B] active:scale-[0.98] text-white text-xs font-bold uppercase tracking-wider transition-all"
-          >
-            <span>Browse Collection</span>
-            <ChevronRightIcon className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div className="p-6 border-t border-[#E5E0D8] bg-[#F2EFE9]/60 space-y-3">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-[#57534E]">Subtotal</span>
-            <span className="font-bold text-[#18181B] tabular-nums">$0.00</span>
-          </div>
-          <Link
-            href="/shop"
-            onClick={() => setIsCartOpen(false)}
-            className="w-full inline-flex items-center justify-center min-h-11 rounded-xl bg-[#0F3D3E] hover:bg-[#09292A] text-[#FAF9F6] text-xs font-bold uppercase tracking-wider transition-colors"
-          >
-            Continue Shopping
-          </Link>
-        </div>
-      </aside>
+      <CartDrawer />
     </>
   );
 };

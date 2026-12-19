@@ -51,35 +51,26 @@ export const Footer: React.FC = () => {
             <div className="space-y-3 text-xs text-[#FAF9F6]/80 pt-1">
               <div className="flex items-start gap-2.5">
                 <MapPinIcon className="w-4 h-4 text-[#F4A261] shrink-0 mt-0.5" />
-                <span>500 South Michigan Ave, Chicago, IL 60605</span>
+                <span>Qalyubia, Egypt</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <PhoneIcon className="w-4 h-4 text-[#F4A261] shrink-0" />
-                <span className="font-semibold text-[#FAF9F6] tabular-nums">
-                  +01 234 567 890
-                </span>
+                <a
+                  href="tel:01021688499"
+                  className="font-semibold text-[#FAF9F6] hover:text-[#F4A261] transition-colors tabular-nums"
+                >
+                  01021688499
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <MailIcon className="w-4 h-4 text-[#F4A261] shrink-0" />
-                <span>support@mosalamstore.com</span>
+                <a
+                  href="mailto:abdulrahman@mosalam.com"
+                  className="hover:text-[#F4A261] transition-colors"
+                >
+                  abdulrahman@mosalam.com
+                </a>
               </div>
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
-              <Link
-                href="#"
-                className="inline-flex items-center gap-2 bg-[#09292A] hover:bg-[#18181B] border border-[#FAF9F6]/15 text-[#FAF9F6] px-3.5 py-2 rounded-xl text-[11px] font-medium transition-colors"
-              >
-                <span>Download on</span>
-                <strong className="font-bold">App Store</strong>
-              </Link>
-              <Link
-                href="#"
-                className="inline-flex items-center gap-2 bg-[#09292A] hover:bg-[#18181B] border border-[#FAF9F6]/15 text-[#FAF9F6] px-3.5 py-2 rounded-xl text-[11px] font-medium transition-colors"
-              >
-                <span>Get it on</span>
-                <strong className="font-bold">Google Play</strong>
-              </Link>
             </div>
           </div>
 
@@ -223,7 +214,21 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Legal & Payment Strip */}
         <div className="mt-12 pt-6 border-t border-[#FAF9F6]/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF9F6]/65">
-          <p>© 2026 Mosalam Store. All Rights Reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 text-center sm:text-start">
+            <p>© 2026 Mosalam Store. All Rights Reserved.</p>
+            <span className="hidden sm:inline text-[#FAF9F6]/30">•</span>
+            <p>
+              Designed by{" "}
+              <a
+                href="https://abdulrahman.mosalam.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#F4A261] hover:text-white underline underline-offset-4 transition-colors"
+              >
+                Abdelrahman Raafat
+              </a>
+            </p>
+          </div>
 
           <div className="flex items-center gap-2">
             <VisaIcon className="h-6 w-auto" />

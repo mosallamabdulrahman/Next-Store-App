@@ -5,11 +5,13 @@ import Link from "next/link";
 import { Product } from "@app/types/product";
 import {
   StarRating,
-  CartIcon,
   HeartIcon,
   CompareIcon,
   EyeIcon,
-  CheckIcon,
+  PlusIcon,
+  MinusIcon,
+  CartIcon,
+  TrashIcon,
 } from "@app/components/common/Icons";
 import Image from "next/image";
 import useCartStore from "@/lib/stores/cart";
@@ -20,30 +22,46 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const [isAddedToCart, setIsAddedToCart] = useState(false);
   const hydrated = useHydrated();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
+  const [isExpanded, setIsExpanded] = useState(false);
   const toggleFavorite = useCartStore((s) => s.toggleFavorite);
   const addToCart = useCartStore((s) => s.addToCart);
+  const updateQuantity = useCartStore((s) => s.updateQuantity);
+
   const inFavorites = useCartStore((s) =>
     s.favorites.some((p) => p.id === product.id),
   );
+  const rawQty = useCartStore(
+    (s) => s.cart.find((p) => p.id === product.id)?.quantity ?? 0,
+  );
+  const qty = hydrated ? rawQty : 0;
   const isWishlisted = hydrated && inFavorites;
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.preventDefault();
-    addToCart(product);
-    setIsAddedToCart(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setIsAddedToCart(false), 1500);
+  const clearTimer = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
   };
+  const scheduleCollapse = () => {
+    clearTimer();
+    timerRef.current = setTimeout(() => setIsExpanded(false), 1500);
+  };
+  const handleFirstAdd = () => {
+    clearTimer();
+    setIsExpanded(true);
+    addToCart(product);
+  };
+  const handleDecrease = () => {
+    if (qty <= 1) {
+      clearTimer();
+      setIsExpanded(false);
+    }
+    updateQuantity(product.id, qty - 1);
+  };
+
+  useEffect(() => clearTimer, []);
 
   const primarySrc =
     product?.images?.[0]?.src ||
@@ -152,30 +170,108 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </Link>
         </div>
 
-        {/* Floating Quick-Add Pill */}
-        <div className="absolute inset-x-2.5 bottom-2.5 z-10 sm:opacity-0 sm:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className={`w-full min-h-10 px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200 active:scale-[0.98] cursor-pointer ${
-              isAddedToCart
-                ? "bg-[#0F3D3E] text-[#FAF9F6]"
-                : "bg-[#E85D3F] hover:bg-[#D1492B] text-white"
+        {/* Floating Cart Counter */}
+        <div
+          className="absolute bottom-2.5 start-2.5 z-10"
+          onMouseEnter={() => {
+            clearTimer();
+            if (qty > 0) setIsExpanded(true);
+          }}
+          onMouseLeave={() => {
+            if (qty > 0) scheduleCollapse();
+          }}
+        >
+          {/* Morphing Pill Container */}
+          <div
+            className={`relative h-11 rounded-xl border transition-[width,background-color,border-color,box-shadow] duration-300 ease-out overflow-hidden flex items-center ${
+              qty === 0
+                ? "w-11 bg-white/95 backdrop-blur-xs border-[#E5E0D8] hover:border-[#0F3D3E] shadow-xs"
+                : isExpanded
+                  ? "w-[132px] bg-[#0F3D3E] border-transparent shadow-[0_8px_20px_-6px_rgba(15,61,62,0.55)]"
+                  : "w-11 bg-[#0F3D3E] hover:bg-[#09292A] border-transparent shadow-[0_6px_18px_-6px_rgba(15,61,62,0.5)]"
             }`}
-            aria-label="Add to cart"
           >
-            {isAddedToCart ? (
-              <>
-                <CheckIcon className="w-3.5 h-3.5" />
-                <span>Added</span>
-              </>
-            ) : (
-              <>
-                <CartIcon className="w-3.5 h-3.5" />
-                <span>Quick Add</span>
-              </>
-            )}
-          </button>
+            {/* State 1: Empty (+) */}
+            <button
+              type="button"
+              onClick={handleFirstAdd}
+              aria-label="Add to cart"
+              tabIndex={qty === 0 ? 0 : -1}
+              className={`absolute inset-0 flex items-center justify-center text-[#18181B] hover:text-[#0F3D3E] active:scale-[0.92] transition-all duration-200 cursor-pointer ${
+                qty === 0
+                  ? "opacity-100 scale-100 pointer-events-auto"
+                  : "opacity-0 scale-75 pointer-events-none"
+              }`}
+            >
+              <PlusIcon className="w-5 h-5" />
+            </button>
+
+            {/* State 2: Collapsed In-Cart (Cart Icon) */}
+            <button
+              type="button"
+              onClick={() => setIsExpanded(true)}
+              aria-label={`In cart, ${qty} items`}
+              tabIndex={qty > 0 && !isExpanded ? 0 : -1}
+              className={`absolute inset-0 flex items-center justify-center text-[#FAF9F6] active:scale-[0.92] transition-all duration-200 cursor-pointer ${
+                qty > 0 && !isExpanded
+                  ? "opacity-100 scale-100 pointer-events-auto"
+                  : "opacity-0 scale-75 pointer-events-none"
+              }`}
+            >
+              <CartIcon className="w-5 h-5" />
+            </button>
+
+            {/* State 3: Expanded Counter (- / Trash, qty, +) */}
+            <div
+              role="group"
+              aria-label="Quantity controls"
+              className={`w-[132px] shrink-0 h-full flex items-center justify-between text-[#FAF9F6] transition-opacity duration-200 ${
+                qty > 0 && isExpanded
+                  ? "opacity-100 pointer-events-auto"
+                  : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={handleDecrease}
+                tabIndex={qty > 0 && isExpanded ? 0 : -1}
+                aria-label={
+                  qty === 1 ? "Remove from cart" : "Decrease quantity"
+                }
+                className="w-11 h-11 flex items-center justify-center hover:bg-[#09292A] active:scale-[0.9] transition-all cursor-pointer"
+              >
+                {qty === 1 ? (
+                  <TrashIcon className="w-4 h-4" />
+                ) : (
+                  <MinusIcon className="w-4 h-4" />
+                )}
+              </button>
+              <span className="min-w-7 text-center text-sm font-bold tabular-nums select-none">
+                {qty}
+              </span>
+              <button
+                type="button"
+                onClick={() => updateQuantity(product.id, qty + 1)}
+                tabIndex={qty > 0 && isExpanded ? 0 : -1}
+                aria-label="Increase quantity"
+                className="w-11 h-11 flex items-center justify-center hover:bg-[#09292A] active:scale-[0.9] transition-all cursor-pointer"
+              >
+                <PlusIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Floating Quantity Badge (visible when collapsed & in cart) */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute -top-1.5 -end-1.5 min-w-5 h-5 px-1 rounded-full bg-[#E85D3F] text-white text-[11px] font-bold flex items-center justify-center tabular-nums shadow-xs transition-all duration-200 ${
+              qty > 0 && !isExpanded
+                ? "opacity-100 scale-100"
+                : "opacity-0 scale-50"
+            }`}
+          >
+            {qty}
+          </span>
         </div>
       </div>
 
